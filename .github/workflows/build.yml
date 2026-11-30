@@ -16,9 +16,9 @@ on:
     workflow_dispatch:
         inputs:
             psalmVersion:
-                description: 'Psalm version to build'
-                required: true
-                default: 'null'
+                description: 'Psalm version to build (leave empty for the latest release)'
+                required: false
+                default: ''
 
 jobs:
     build:
@@ -31,7 +31,7 @@ jobs:
                     echo "SHORT_SHA=${GITHUB_SHA::12}" >> $GITHUB_ENV
             -   name: Determine Psalm version to build
                 run: |
-                    if [[ -z "$PSALM_VERSION" ]]; then
+                    if [[ -z "$PSALM_VERSION" || "$PSALM_VERSION" == "null" ]]; then
                       PSALM_VERSION=`curl -sL https://api.github.com/repos/vimeo/psalm/releases/latest | jq -r ".tag_name" | sed -e 's/^v//'`
                     fi
                     
